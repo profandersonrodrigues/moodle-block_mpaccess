@@ -1,0 +1,26 @@
+# Histórico do bloco
+
+## 0.3.1-rc.2
+
+- Distribuição própria com histórico preservado e testes no Moodle 5.2.2 e 5.3.2. O pacote é idêntico ao da RC2 distribuída junto com o plugin de matrícula.
+- Ações por pagamento, título único, retorno à lista e aviso de privacidade associado ao formulário.
+
+## 0.3.1-rc.1
+
+- Primeira candidata com a estrutura de banco da versão 0.3.0.
+
+## 0.3.0
+
+- Avisos para estudante e equipe nas mudanças de etapa e na confirmação financeira.
+
+## 0.2.0
+
+- Protocolos e histórico por curso com controle de permissões.
+
+## 0.1.1
+
+- Contato de suporte por e-mail.
+
+## 0.1.0
+
+- Período de acesso e contagem de dias.

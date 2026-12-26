@@ -1,0 +1,87 @@
+name: Moodle block
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Check syntax, translations and installable package
+        run: |
+          git ls-files -z '*.php' | xargs -0 -n1 php -l
+          php .github/check-language.php
+          python3 .github/package.py dist
+          cd dist
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: block_mpaccess
+          path: dist/
+          if-no-files-found: error
+
+  phpunit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        moodle: ['v5.2.2', 'v5.3.2']
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci_only
+          POSTGRES_DB: moodle
+        ports:
+          - 55439:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: block
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: moodle/moodle
+          ref: ${{ matrix.moodle }}
+          path: moodle
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: profandersonrodrigues/moodle-enrol_mercadopagocpro
+          ref: ca3796c7f2dd5aa32018f4ad73a74c1255f58819
+          path: enrol
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pgsql, intl, gd, zip, soap, sodium, mbstring, curl, xml, exif
+          ini-values: max_input_vars=5000, memory_limit=512M
+          coverage: none
+      - name: Install test sources and run block tests
+        run: |
+          sudo locale-gen en_AU.UTF-8
+          mkdir data phpunit
+          echo ci_only > dbpass
+          cp block/.github/moodle-config.php.dist moodle/config.php
+          rsync -a --exclude='.git*' --exclude=companion enrol/ moodle/public/enrol/mercadopagocpro/
+          rsync -a --exclude='.git*' block/ moodle/public/blocks/mpaccess/
+          cd moodle
+          composer install --no-interaction --prefer-dist
+          php public/admin/tool/phpunit/cli/init.php
+          vendor/bin/phpunit --testsuite block_mpaccess_testsuite
