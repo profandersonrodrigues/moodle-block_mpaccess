@@ -34,13 +34,26 @@ class block_mpaccess extends block_base {
         global $DB, $USER;
         $this->content = (object)['text' => '', 'footer' => ''];
         $courseid = $this->page->course->id;
-        if ($courseid == SITEID || !isloggedin() || isguestuser() || !enrol_is_enabled('mercadopagocpro')) {
+        if ($courseid == SITEID || !isloggedin() || isguestuser()) {
             return $this->content;
         }
         $url = new moodle_url('/blocks/mpaccess/refunds.php', ['courseid' => $courseid]);
         if (has_capability(\block_mpaccess\requests::CAP, context_course::instance($courseid))) {
             $queue = new moodle_url($url, ['staff' => 1]);
             $this->content->text = html_writer::link($queue, get_string('queue', 'block_mpaccess'));
+        }
+        $action = html_writer::div(html_writer::link($url, get_string('myrequests', 'block_mpaccess'),
+            ['class' => 'btn btn-outline-primary']), 'mt-3');
+        // Keep support reachable without treating a disabled method as an access grant.
+        if (!enrol_is_enabled('mercadopagocpro')) {
+            $params = ['courseid' => $courseid, 'userid' => $USER->id];
+            if ($DB->record_exists(\block_mpaccess\requests::TABLE, $params)
+                    || $DB->record_exists_select(\enrol_mercadopagocpro\local\transaction::TABLE,
+                        "courseid = :courseid AND userid = :userid AND status = :approved
+                         AND paymentid IS NOT NULL AND paymentid <> ''", $params + ['approved' => 'approved'])) {
+                $this->content->text .= $action;
+            }
+            return $this->content;
         }
         $now = time();
         $sql = "SELECT ue.id, ue.timestart, ue.timecreated, ue.timeend, e.expirythreshold, e.expirynotify
@@ -67,8 +80,7 @@ class block_mpaccess extends block_base {
             $label = get_string($days === 1 ? 'lastday' : 'daysleft', 'block_mpaccess', $days);
             $this->content->text .= html_writer::div($label, 'alert alert-warning mb-0');
         }
-        $this->content->text .= html_writer::div(html_writer::link($url, get_string('myrequests', 'block_mpaccess'),
-            ['class' => 'btn btn-outline-primary']), 'mt-3');
+        $this->content->text .= $action;
         // Compose locally. Never include account data, payment IDs or a cancellation action.
         $email = trim((string)get_config('block_mpaccess', 'refundemail'));
         if ($email !== '' && validate_email($email) && !preg_match('/[\s?#%,;<>]/', $email)) {

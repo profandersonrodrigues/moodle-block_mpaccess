@@ -154,4 +154,24 @@ final class requests_test extends \advanced_testcase {
         $this->assertCount(3, $mail);
         $this->assertCount(1, array_filter($mail, static fn($m) => str_contains($m->subject, 'Declined')));
     }
+
+    public function test_support_when_sales_or_method_disabled(): void {
+        global $PAGE, $DB;
+        [$cid, $tid, $buyer] = $this->purchase();
+        $PAGE->set_course(get_course($cid));
+        $block = block_instance('mpaccess');
+        $block->page = $PAGE;
+        set_config('salesenabled', 0, 'enrol_mercadopagocpro');
+        $this->assertStringContainsString('<dl>', $block->get_content()->text);
+        set_config('enrol_plugins_enabled', 'manual');
+        $this->assertStringNotContainsString('<dl>', $block->get_content()->text);
+        $this->assertStringContainsString('refunds.php', $block->get_content()->text);
+        requests::submit($cid, $tid, 0, 'opened', 'Review', false);
+        $DB->set_field(transaction::TABLE, 'status', 'refunded', ['id' => $tid]);
+        $this->assertStringContainsString('refunds.php', $block->get_content()->text);
+        $this->setUser($this->getDataGenerator()->create_user());
+        $this->assertSame('', $block->get_content()->text);
+        $this->setAdminUser();
+        $this->assertStringContainsString('staff=1', $block->get_content()->text);
+    }
 }
