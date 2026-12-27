@@ -1,5 +1,9 @@
 # Histórico do bloco
 
+## 0.3.1-rc.3
+
+A equipe mantém a fila quando o método está desligado. Compradores com pagamento aprovado ou histórico e acesso ao curso mantêm o atalho de atendimento. O bloco omite datas quando o método está desligado. A pausa de vendas isolada preserva a exibição da matrícula ativa.
+
 ## 0.3.1-rc.2
 
 - Distribuição própria com histórico preservado e testes no Moodle 5.2.2 e 5.3.2. O pacote é idêntico ao da RC2 distribuída junto com o plugin de matrícula.
