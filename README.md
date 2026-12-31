@@ -4,7 +4,7 @@
 
 O bloco `block_mpaccess` mostra ao estudante as datas de acesso ao curso, avisa quantos dias faltam e organiza solicitações de estorno com protocolo, histórico, fila de atendimento e notificações.
 
-**0.3.1-rc.3 · Homologação** — Moodle 5.3.2, build do bloco `2026122801`. A devolução no provedor e a suspensão automática por webhook ainda aguardam validação externa. O bloco não movimenta dinheiro. O encerramento do atendimento não confirma uma devolução.
+**0.3.1-rc.3 · Homologação** — Moodle 5.3.2, build do bloco `2026122801`. Em 31/12/2026, a devolução pelo painel do vendedor de teste gerou suspensão automática no método de matrícula RC4. O bloco não movimenta dinheiro. O encerramento do atendimento não confirma uma devolução.
 
 ## Instalação
 
