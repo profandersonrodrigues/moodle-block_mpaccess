@@ -23,6 +23,17 @@ final class requests {
     public const TABLE = 'block_mpaccess_history';
     public const CAP = 'block/mpaccess:managerefunds';
 
+    /** Staff-only search of the seller's activity. No payment or refund API call. */
+    public static function payment_url(\stdClass $txn, bool $staff): ?\moodle_url {
+        if (!$staff || $txn->currency !== 'BRL' || !preg_match('/^[1-9][0-9]{0,63}$/D', (string)$txn->paymentid)) {
+            return null;
+        }
+        if (!has_capability(self::CAP, \context_course::instance($txn->courseid))) {
+            return null;
+        }
+        return new \moodle_url('https://www.mercadopago.com.br/activities', ['q' => (string)$txn->paymentid]);
+    }
+
     public static function protocol(int $id): string {
         return sprintf('MP-%08d', $id);
     }

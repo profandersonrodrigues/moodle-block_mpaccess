@@ -78,3 +78,5 @@ View the case in Moodle.
 $string['viewcase'] = 'View case';
 $string['noticefailed'] = 'Failed to queue the refund notification.';
 $string['backtolist'] = 'Back to the payment list';
+$string['openpayment'] = 'Open payment in Mercado Pago';
+$string['openpaymenthint'] = 'Opens a search for transaction {$a} in a new tab. Check the seller account, buyer and amount. This button does not issue a refund.';

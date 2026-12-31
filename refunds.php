@@ -65,7 +65,7 @@ $from = ' FROM {' . transaction::TABLE . '} t LEFT JOIN {' . requests::TABLE . '
             ON h.txnid = t.id AND h.courseid = t.courseid AND h.userid = t.userid
            AND h.revision = (SELECT MAX(r.revision) FROM {' . requests::TABLE . '} r WHERE r.txnid = t.id)
          WHERE ' . $where;
-$fields = 'SELECT t.id, t.userid, t.amount, t.currency, t.timecreated, t.status, h.stage, h.timecreated AS updated,
+$fields = 'SELECT t.id, t.courseid, t.paymentid, t.userid, t.amount, t.currency, t.timecreated, t.status, h.stage, h.timecreated AS updated,
     (SELECT f.id FROM {' . requests::TABLE . '} f WHERE f.txnid = t.id AND f.revision = 1) AS protocol';
 if ($txnid) {
     $txn = $DB->get_record_sql($fields . $from . ' AND t.id = :tid', $params + ['tid' => $txnid]);
@@ -108,6 +108,17 @@ if (!$txnid) {
         $report = new moodle_url('/enrol/mercadopagocpro/transactions.php',
             ['courseid' => $courseid, 'userid' => $txn->userid]);
         echo html_writer::link($report, get_string('transactions', 'enrol_mercadopagocpro'));
+    }
+    if ($paymenturl = requests::payment_url($txn, $staff)) {
+        $button = html_writer::link($paymenturl, $str('openpayment'), [
+            'class' => 'btn btn-outline-primary text-wrap',
+            'target' => '_blank',
+            'rel' => 'noopener noreferrer',
+            'aria-describedby' => 'mpaccess-payment-hint',
+        ]);
+        $hint = html_writer::div(get_string('openpaymenthint', $component, s($txn->paymentid)),
+            'small mt-2 text-break', ['id' => 'mpaccess-payment-hint']);
+        echo html_writer::div($button . $hint, 'my-3');
     }
     $first = reset($entries);
     $last = end($entries);

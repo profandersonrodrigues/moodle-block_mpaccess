@@ -1,5 +1,9 @@
 # Histórico do bloco
 
+## 0.3.1-rc.4
+
+No detalhe da solicitação, a equipe autorizada pode abrir a atividade do Mercado Pago em nova aba com o número do pagamento em reais. O botão não inicia devolução nem altera o protocolo. Sem mudança de esquema.
+
 ## 0.3.1-rc.3
 
 A equipe mantém a fila quando o método está desligado. Compradores com pagamento aprovado ou histórico e acesso ao curso mantêm o atalho de atendimento. O bloco omite datas quando o método está desligado. A pausa de vendas isolada preserva a exibição da matrícula ativa.

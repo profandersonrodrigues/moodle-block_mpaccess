@@ -40,6 +40,30 @@ final class requests_test extends \advanced_testcase {
         return [(int)$course->id, (int)$txn->id, $buyer, $instance];
     }
 
+    public function test_payment_url_is_scoped_to_staff_and_numeric_brl_payments(): void {
+        global $DB;
+        [$cid, $tid] = $this->purchase();
+        $txn = $DB->get_record(transaction::TABLE, ['id' => $tid], '*', MUST_EXIST);
+        $txn->currency = 'BRL';
+        $this->assertNull(requests::payment_url($txn, true));
+        $manager = $this->getDataGenerator()->create_user();
+        $this->getDataGenerator()->enrol_user($manager->id, $cid, 'manager');
+        $this->setUser($manager);
+        $this->assertNull(requests::payment_url($txn, false));
+        $this->assertSame('https://www.mercadopago.com.br/activities?q=12345',
+            requests::payment_url($txn, true)->out(false));
+        $txn->currency = 'ARS';
+        $this->assertNull(requests::payment_url($txn, true));
+        $txn->currency = 'BRL';
+        foreach ([null, '', '0', '12&extra=1', "123\n", 'https://example.org'] as $badid) {
+            $txn->paymentid = $badid;
+            $this->assertNull(requests::payment_url($txn, true));
+        }
+        $txn->paymentid = '12345';
+        $txn->courseid = $this->getDataGenerator()->create_course()->id;
+        $this->assertNull(requests::payment_url($txn, true));
+    }
+
     public function test_protocol_and_history_survive_suspension(): void {
         global $DB;
         [$cid, $tid, $buyer, $instance] = $this->purchase();

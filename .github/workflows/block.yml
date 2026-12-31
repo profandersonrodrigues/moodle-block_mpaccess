@@ -64,7 +64,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: profandersonrodrigues/moodle-enrol_mercadopagocpro
-          ref: c1c8c998ae7ef03ee61ff9010d458f43b9ebf476
+          ref: 9a826903885fe77995338b2035ea4b2161bc0846
           path: enrol
           persist-credentials: false
       - uses: shivammathur/setup-php@v2

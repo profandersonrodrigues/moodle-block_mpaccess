@@ -78,3 +78,5 @@ Consulte o protocolo no Moodle.
 $string['viewcase'] = 'Consultar protocolo';
 $string['noticefailed'] = 'Falha ao registrar a notificação de estorno.';
 $string['backtolist'] = 'Voltar à lista de pagamentos';
+$string['openpayment'] = 'Abrir pagamento no Mercado Pago';
+$string['openpaymenthint'] = 'Abre a busca pela transação {$a} em uma nova aba. Confira a conta vendedora, o comprador e o valor. Este botão não devolve dinheiro.';
