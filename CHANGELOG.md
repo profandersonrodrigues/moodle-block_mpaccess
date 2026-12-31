@@ -1,5 +1,9 @@
 # Histórico do bloco
 
+## 0.3.1 · 31/12/2026
+
+Versão estável do bloco com acompanhamento de acesso, protocolos, avisos e pesquisa da venda em reais pela equipe. A RC4 e a versão estável compartilham o mesmo código funcional. O build `2026123102` não altera o esquema da RC4.
+
 ## 0.3.1-rc.4
 
 No detalhe da solicitação, a equipe autorizada pode abrir a atividade do Mercado Pago em nova aba com o número do pagamento em reais. O botão não inicia devolução nem altera o protocolo. Sem mudança de esquema.

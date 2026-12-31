@@ -19,6 +19,8 @@ fields = dict(re.findall(r"\$plugin->(component|release)\s*=\s*'([^']+)'\s*;", m
 release = fields['release']
 if fields['component'] != 'block_mpaccess' or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[a-z]+\.[0-9]+)?', release):
     raise ValueError('Unexpected Moodle component or release')
+if '-' not in release and not re.search(r'\$plugin->maturity\s*=\s*MATURITY_STABLE\s*;', manifest):
+    raise ValueError('Expected stable maturity for a stable release')
 target = out / f'block_mpaccess-{release}.zip'
 files = git('ls-tree', '-r', '--name-only', commit).decode().splitlines()
 with zipfile.ZipFile(target, 'w') as archive:
