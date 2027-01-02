@@ -4,13 +4,13 @@
 
 O bloco `block_mpaccess` mostra ao estudante as datas de acesso ao curso, avisa quantos dias faltam e organiza solicitações de estorno com protocolo, histórico, fila de atendimento e notificações.
 
-**0.3.1 · Estável** — Moodle 5.3.2, build do bloco `2026123102`. Em 31/12/2026, a devolução pelo painel do vendedor de teste gerou suspensão automática no método de matrícula RC4. O bloco não movimenta dinheiro. O encerramento do atendimento não confirma uma devolução.
+**1.0.0 · Estável** — Moodle 5.2.2 e 5.3.2, build do bloco `2027010100`. Em 31/12/2026, a devolução pelo painel do vendedor de teste gerou suspensão automática no método de matrícula RC4. O bloco não movimenta dinheiro. O encerramento do atendimento não confirma uma devolução.
 
 ## Instalação
 
-1. Instale primeiro [Mercado Pago Checkout Pro](https://github.com/profandersonrodrigues/moodle-enrol_mercadopagocpro). A dependência mínima é `enrol_mercadopagocpro` build `2026091801`. Para esta edição, use a matrícula 1.1.2.
+1. Instale primeiro [Mercado Pago Checkout Pro](https://github.com/profandersonrodrigues/moodle-enrol_mercadopagocpro). A dependência mínima é `enrol_mercadopagocpro` build `2026091801`. Para esta edição, use a matrícula 1.2.0.
 2. Obtenha o ZIP instalável e a soma SHA-256 da [distribuição do bloco](https://github.com/profandersonrodrigues/moodle-block_mpaccess/releases) ou gere o pacote pelo procedimento abaixo. O ZIP automático do código-fonte tem outra estrutura.
-3. Carregue `block_mpaccess-0.3.1.zip` no instalador do Moodle ou extraia em `public/blocks/`. Confirme o arquivo `public/blocks/mpaccess/version.php` e conclua em Administração do site → Notificações.
+3. Carregue `block_mpaccess-1.0.0.zip` no instalador do Moodle ou extraia em `public/blocks/`. Confirme o arquivo `public/blocks/mpaccess/version.php` e conclua em Administração do site → Notificações.
 4. Ative o cron, configure o e-mail de saída e adicione **Meu acesso ao curso** na gaveta de blocos da página do curso. Use uma conta com matrícula paga ativa para conferir as datas.
 5. Delegue o atendimento a uma conta do curso com `block/mpaccess:managerefunds`. O endereço opcional de suporte apenas abre o aplicativo de e-mail. A fila e os avisos usam as permissões do Moodle.
 
@@ -42,12 +42,12 @@ cd dist
 shasum -a 256 -c SHA256SUMS
 ```
 
-No Linux, use também `sha256sum -c SHA256SUMS`. A rotina do GitHub Actions verifica sintaxe PHP, traduções e pacote. A matriz PHPUnit usa PHP 8.3, PostgreSQL 17, duas versões do Moodle e o código de matrícula fixado no commit RC4. Para testar localmente, use uma instalação isolada de PHPUnit com os dois componentes incluindo suas pastas de testes e execute `vendor/bin/phpunit --testsuite block_mpaccess_testsuite` na raiz do Moodle.
+No Linux, use também `sha256sum -c SHA256SUMS`. A rotina do GitHub Actions verifica sintaxe PHP, traduções e pacote. A matriz PHPUnit usa PHP 8.3, PostgreSQL 17, duas versões do Moodle e o código de matrícula fixado na revisão de matrícula 1.2.0. Para testar localmente, use uma instalação isolada de PHPUnit com os dois componentes incluindo suas pastas de testes e execute `vendor/bin/phpunit --testsuite block_mpaccess_testsuite` na raiz do Moodle.
 
 ## Manutenção
 
 Registre problemas do bloco [neste repositório](https://github.com/profandersonrodrigues/moodle-block_mpaccess/issues). Para checkout, webhooks ou conciliação, use o [projeto de matrícula](https://github.com/profandersonrodrigues/moodle-enrol_mercadopagocpro/issues). Informe as versões e passos com dados fictícios. Remova nomes, e-mails, credenciais, assinaturas e identificadores reais.
 
-O histórico foi extraído de [companion/mpaccess](https://github.com/profandersonrodrigues/moodle-enrol_mercadopagocpro/tree/ca3796c7f2dd5aa32018f4ad73a74c1255f58819/companion/mpaccess). A distribuição do bloco tem versões próprias. Consulte também a [documentação conjunta estável](https://github.com/profandersonrodrigues/moodle-enrol_mercadopagocpro/tree/v1.1.2/docs/manuais).
+O histórico foi extraído de [companion/mpaccess](https://github.com/profandersonrodrigues/moodle-enrol_mercadopagocpro/tree/ca3796c7f2dd5aa32018f4ad73a74c1255f58819/companion/mpaccess). A distribuição do bloco tem versões próprias. Consulte também a [documentação conjunta estável](https://github.com/profandersonrodrigues/moodle-enrol_mercadopagocpro/tree/v1.2.0/docs/manuais).
 
 Licença [GNU GPL v3 ou posterior](LICENSE).

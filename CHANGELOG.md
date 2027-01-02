@@ -1,5 +1,9 @@
 # Histórico do bloco
 
+## 1.0.0 · 01/01/2027
+
+Build `2027010100`. Primeira edição 1.x. Inclui teste da janela final de sete dias e manuais atualizados sobre o piloto e as devoluções parciais. Preserva o funcionamento, as permissões e o esquema da 0.3.1.
+
 ## 0.3.1 · 31/12/2026
 
 Versão estável do bloco com acompanhamento de acesso, protocolos, avisos e pesquisa da venda em reais pela equipe. A RC4 e a versão estável compartilham o mesmo código funcional. O build `2026123102` não altera o esquema da RC4.

@@ -26,6 +26,27 @@ require_once($CFG->dirroot . '/enrol/mercadopagocpro/tests/helper_trait.php');
 final class access_test extends \advanced_testcase {
     use \enrol_mercadopagocpro\helper_trait;
 
+    /** The warning applies only inside the configured final week. */
+    public function test_final_week_of_annual_access(): void {
+        global $DB, $PAGE;
+        $this->setup_plugin();
+        [$course, $instance] = $this->create_course_with_instance(['expirynotify' => 2, 'expirythreshold' => 7 * DAYSECS]);
+        $student = $this->getDataGenerator()->create_user();
+        $now = time();
+        $plugin = enrol_get_plugin('mercadopagocpro');
+        $plugin->enrol_user($instance, $student->id, $instance->roleid, $now, $now + 365 * DAYSECS);
+        $this->setUser($student);
+        $PAGE->set_course($course);
+        $block = block_instance('mpaccess');
+        $block->page = $PAGE;
+        $filter = ['userid' => $student->id, 'enrolid' => $instance->id];
+        $this->assertStringContainsString(userdate($now + 365 * DAYSECS), $block->get_content()->text);
+        $DB->set_field('user_enrolments', 'timeend', $now + 7 * DAYSECS + HOURSECS, $filter);
+        $this->assertStringNotContainsString('alert-warning', $block->get_content()->text);
+        $DB->set_field('user_enrolments', 'timeend', $now + 7 * DAYSECS, $filter);
+        $this->assertStringContainsString('7 days', $block->get_content()->text);
+    }
+
     public function test_access_window_and_visibility(): void {
         global $DB, $PAGE;
         $this->setup_plugin();
